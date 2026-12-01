@@ -1,0 +1,647 @@
+
+/* =========================
+   1. Global Configuration
+========================= */
+
+:root {
+    --background: #101114;
+    --sidebar: #191b20;
+    --surface: #202127;
+    --border: #30323a;
+    --primary: #8b5cf6;
+    --primary-hover: #7c3aed;
+    --text: #f4f4f5;
+    --text-secondary: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    height: 100dvh;
+    overflow: hidden;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* =========================
+   2. Application Layout
+========================= */
+
+.app-container {
+    display: flex;
+    height: 100dvh;
+    width: 100%;
+}
+
+/* =========================
+   3. Sidebar
+========================= */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: margin 0.3s ease;
+}
+
+.sidebar.hidden {
+    margin-left: -260px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    transition: background 0.2s;
+}
+
+.new-chat-btn:hover {
+    background: var(--surface);
+}
+
+.chat-history {
+    margin-top: 30px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-history h3 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+#historyList p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 10px;
+}
+
+.sidebar-footer {
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sidebar-footer span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* =========================
+   4. Main Content
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* =========================
+   5. Header
+========================= */
+
+.header {
+    min-height: 65px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h2 {
+    font-size: 19px;
+}
+
+#menuBtn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 21px;
+    padding: 5px;
+}
+
+.model-status {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* =========================
+   6. Chat Container
+========================= */
+
+.chat-container {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px 20px;
+}
+
+.welcome-screen {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.welcome-screen h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.welcome-screen > p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================
+   7. Suggestion Cards
+========================= */
+
+.suggestion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 650px;
+    margin-top: 35px;
+}
+
+.suggestion-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-align: left;
+    padding: 20px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.suggestion-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.suggestion-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.suggestion-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================
+   8. Chat Messages
+========================= */
+
+#chatMessages {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.message {
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message-content {
+    max-width: 90%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.message.user .message-content {
+    background: #302746;
+    color: var(--text);
+}
+
+.message.bot .message-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.message.error .message-content {
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    border: 1px solid #7f1d1d;
+}
+
+/* =========================
+   9. Chat Input
+========================= */
+
+.chat-footer {
+    padding: 15px 25px 12px;
+    background: var(--background);
+}
+
+.input-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 12px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: border-color 0.2s;
+}
+
+.input-container:focus-within {
+    border-color: var(--primary);
+}
+
+#userInput {
+    flex: 1;
+    min-width: 0;
+    min-height: 45px;
+    max-height: 150px;
+    padding: 12px;
+    resize: none;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    outline: none;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#userInput::placeholder {
+    color: var(--text-secondary);
+}
+
+#sendBtn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+#sendBtn:hover {
+    background: var(--primary-hover);
+}
+
+#sendBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.disclaimer {
+    font-size: 11px;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* =========================
+   10. Custom Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #41434d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================
+   11. Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 240px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100dvh;
+        z-index: 100;
+        margin-left: -240px;
+    }
+
+    .sidebar.hidden {
+        margin-left: -240px;
+    }
+
+    .sidebar.active {
+        margin-left: 0;
+    }
+
+    .header {
+        padding: 12px 15px;
+    }
+
+    .header h2 {
+        font-size: 17px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 26px;
+    }
+
+    .welcome-screen > p {
+        font-size: 14px;
+    }
+
+    .chat-container {
+        padding: 20px 15px;
+    }
+
+    .suggestion-grid {
+        gap: 10px;
+    }
+
+    .suggestion-card {
+        padding: 15px;
+    }
+
+    .chat-footer {
+        padding: 10px;
+    }
+
+    #userInput {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .suggestion-grid {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 23px;
+    }
+
+    .welcome-logo {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .message-content {
+        max-width: 95%;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================
+   12. Conversation History
+========================= */
+
+#historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 0.2s ease;
+}
+
+.history-item:hover {
+    background: var(--surface);
+}
+
+.history-item.active {
+    background: #302746;
+    border-color: #493965;
+}
+
+.history-title {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 10px 8px;
+    font-size: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.delete-chat-btn {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 21px;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover .delete-chat-btn,
+.history-item:focus-within .delete-chat-btn {
+    opacity: 1;
+}
+
+.delete-chat-btn:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.history-title:disabled,
+.delete-chat-btn:disabled,
+.new-chat-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (hover: none) {
+
+    .delete-chat-btn {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   User Authentication Profile
+========================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #8b5cf6;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.profile-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-details strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.profile-details span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: transparent;
+    color: #f87171;
+    border: 1px solid #7f1d1d;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+}

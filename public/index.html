@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="CodeMate AI - Your intelligent programming assistant">
+
+    <title>CodeMate AI</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">&lt;/&gt;</span>
+                <h2>CodeMate AI</h2>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">
+                + New Chat
+            </button>
+
+            <div class="chat-history">
+                <h3>Recent Chats</h3>
+
+                <div id="historyList">
+                    <p>No recent chats</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+
+                <div class="user-profile">
+
+                    <div class="profile-avatar"
+                        id="profileAvatar">
+                        U
+                    </div>
+
+                    <div class="profile-details">
+                        <strong id="profileName">User</strong>
+                        <span id="profileEmail"></span>
+                    </div>
+
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+
+                <p>Powered by Gemini AI</p>
+                <span>Version 1.0</span>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="header">
+
+                <div class="header-left">
+
+                    <button id="menuBtn"
+                        aria-label="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <h2>CodeMate AI</h2>
+
+                </div>
+
+                <div class="model-status">
+                    Gemini AI
+                </div>
+
+            </header>
+
+            <!-- Chat Area -->
+            <section class="chat-container"
+                id="chatContainer">
+
+                <div class="welcome-screen"
+                    id="welcomeScreen">
+
+                    <div class="welcome-logo">
+                        &lt;/&gt;
+                    </div>
+
+                    <h1>What are we coding today?</h1>
+
+                    <p>
+                        Your intelligent programming companion.
+                    </p>
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion-card"
+                            data-prompt="Explain OOP concepts in Java">
+
+                            <h3>Explain Code</h3>
+                            <p>Understand programming concepts</p>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                            data-prompt="Explain common JavaScript errors">
+
+                            <h3>Debug an Error</h3>
+                            <p>Find and resolve coding issues</p>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                            data-prompt="Write a Python program to check prime numbers">
+
+                            <h3>Generate Code</h3>
+                            <p>Create practical code examples</p>
+
+                        </button>
+
+                        <button class="suggestion-card"
+                            data-prompt="Explain SQL joins with examples">
+
+                            <h3>Learn a Concept</h3>
+                            <p>Explore technical topics</p>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="chatMessages"></div>
+
+            </section>
+
+            <!-- Chat Input -->
+            <footer class="chat-footer">
+
+                <form class="input-container" id="chatForm">
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Ask CodeMate anything about programming..."
+                        rows="1"
+                        maxlength="4000"
+                        aria-label="Your programming question"
+                        required></textarea>
+
+                    <button type="submit"
+                        id="sendBtn"
+                        aria-label="Send message">
+                        ↑
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    CodeMate AI can make mistakes.
+                    Verify important information.
+                    Do not share passwords, API keys or confidential data.
+                    Recent messages are sent to Google Gemini.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+
+    <!-- Sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+    <!-- Syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+    <!-- Application JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
