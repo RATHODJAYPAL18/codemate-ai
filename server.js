@@ -287,10 +287,12 @@ async function generateWithRetry(
 
             const status = Number(error.status);
 
-            console.error(
-                "Gemini error:",
-                status || error.name || "Unknown error"
-            );
+           console.error("Gemini request failed:", {
+    status: error.status,
+    name: error.name,
+    message: String(error.message || "Unknown error")
+        .split(API_KEY).join("[REDACTED]")
+});
 
             const temporary =
                 [500, 502, 503, 504].includes(status) ||
